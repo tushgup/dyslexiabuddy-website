@@ -426,26 +426,30 @@
   }
 }
 
-/* App Store strip near the top of each post. Badge on phones, QR code added on desktop. */
+/* App Store strip near the top of each post.
+   Phones: icon + text, App Store badge under the text.
+   Desktop (wide screen with a mouse): icon + text + QR code in one row; the badge
+   hides because a computer cannot install the iPhone app (the nav button stays). */
 .app-strip {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  grid-template-areas: "icon text" ". badge";
   align-items: center;
-  gap: var(--space-md) var(--space-lg);
+  gap: var(--space-sm) var(--space-md);
   margin-block: var(--space-lg) var(--space-xl);
   padding: var(--space-md) var(--space-lg);
   border-radius: var(--radius-card);
   background: var(--color-paper-2);
 }
 .post .app-strip__icon {
-  flex: none;
-  width: 3.5rem;
-  height: 3.5rem;
+  grid-area: icon;
+  width: 3.25rem;
+  height: 3.25rem;
   margin: 0;
-  border-radius: 0.8rem;
+  border-radius: 0.75rem;
 }
 .post .app-strip__text {
-  flex: 1 1 14rem;
+  grid-area: text;
   margin: 0;
   color: var(--color-ink-2);
   font-family: var(--font-body);
@@ -453,42 +457,37 @@
   line-height: 1.45;
 }
 .app-strip__text strong { color: var(--color-ink); }
-.app-strip__badge { flex: none; line-height: 0; }
-.post .app-strip__badge img { width: 9rem; height: auto; margin: 0; border-radius: 0; }
+.app-strip__badge { grid-area: badge; justify-self: start; line-height: 0; }
+.post .app-strip__badge img { width: 8.5rem; height: auto; margin: 0; border-radius: 0; }
 .app-strip__qr { display: none; }
 
 @media (min-width: 64rem) and (hover: hover) {
   .app-strip {
-    display: grid;
-    grid-template-columns: auto 1fr auto;
-    grid-template-areas: "icon text qr" "icon badge qr";
-    align-items: start;
-    gap: var(--space-sm) var(--space-lg);
+    grid-template-columns: 3.25rem 1fr auto;
+    grid-template-areas: "icon text qr";
+    gap: var(--space-lg);
+    padding-block: var(--space-sm);
   }
-  .post .app-strip__icon { grid-area: icon; }
-  .post .app-strip__text { grid-area: text; }
-  .app-strip__badge { grid-area: badge; justify-self: start; }
+  .app-strip__badge { display: none; }
   .app-strip__qr {
     grid-area: qr;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: var(--space-2xs);
+    gap: var(--space-sm);
     margin: 0;
     color: var(--color-muted);
     font-family: var(--font-body);
-    font-size: var(--text-xs);
-    line-height: 1.3;
-    text-align: center;
+    font-size: var(--text-sm);
+    line-height: 1.35;
   }
   .post .app-strip__qr img {
-    width: 5.5rem;
-    height: 5.5rem;
+    width: 4.5rem;
+    height: 4.5rem;
     margin: 0;
+    padding: 0.375rem;
     border: 0;
-    padding: 0.3rem;
-    border-radius: 0.5rem;
+    border-radius: 0.625rem;
     background: #fff;
   }
-  .app-strip__qr figcaption { max-width: 6.5rem; }
+  .app-strip__qr figcaption { width: 6.5rem; text-align: left; }
 }
