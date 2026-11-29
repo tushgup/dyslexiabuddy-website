@@ -432,8 +432,8 @@
    hides because a computer cannot install the iPhone app (the nav button stays). */
 .app-strip {
   display: grid;
-  grid-template-columns: 3.25rem 1fr;
-  grid-template-areas: "icon text" ". badge";
+  grid-template-columns: 3rem 1fr;
+  grid-template-areas: "icon text" "badge badge";
   align-items: center;
   gap: var(--space-sm) var(--space-md);
   margin-block: var(--space-lg) var(--space-xl);
@@ -443,10 +443,10 @@
 }
 .post .app-strip__icon {
   grid-area: icon;
-  width: 3.25rem;
-  height: 3.25rem;
+  width: 3rem;
+  height: 3rem;
   margin: 0;
-  border-radius: 0.75rem;
+  border-radius: 0.7rem;
 }
 .post .app-strip__text {
   grid-area: text;
@@ -461,15 +461,23 @@
 .post .app-strip__badge img { width: 8.5rem; height: auto; margin: 0; border-radius: 0; }
 .app-strip__qr { display: none; }
 
+@media (min-width: 40rem) {
+  .app-strip {
+    grid-template-columns: 3rem 1fr auto;
+    grid-template-areas: "icon text badge";
+    gap: var(--space-lg);
+  }
+}
+
 @media (min-width: 64rem) and (hover: hover) {
   .app-strip {
-    grid-template-columns: 3.25rem 1fr auto;
+    grid-template-columns: 3rem 1fr auto;
     grid-template-areas: "icon text qr";
     gap: var(--space-lg);
     padding-block: var(--space-sm);
   }
   .app-strip__badge { display: none; }
-  .app-strip__qr {
+  .post .app-strip__qr {
     grid-area: qr;
     display: flex;
     align-items: center;
@@ -477,10 +485,10 @@
     margin: 0;
     color: var(--color-muted);
     font-family: var(--font-body);
-    font-size: var(--text-sm);
-    line-height: 1.35;
+    line-height: 0;
   }
   .post .app-strip__qr img {
+    display: block;
     width: 4.5rem;
     height: 4.5rem;
     margin: 0;
@@ -489,5 +497,4 @@
     border-radius: 0.625rem;
     background: #fff;
   }
-  .app-strip__qr figcaption { width: 6.5rem; text-align: left; }
 }
