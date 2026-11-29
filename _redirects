@@ -1,3 +1,7 @@
 # Removed articles: send old links to the closest current page.
 /blog/whats-new-phase-one-two /blog/whats-new-ios-27 301
 /blog/whats-new-phase-one-two.html /blog/whats-new-ios-27 301
+
+# QR code on blog posts (desktop) -> App Store. Keep the path stable: it is printed in the QR image.
+# pt = Onlabs Infotech provider token (same as in assets/js/appstore.js).
+/get https://apps.apple.com/app/apple-store/id1565832172?pt=126810506&ct=web-qr&mt=8 302
