@@ -12,8 +12,8 @@
  */
 (() => {
   // From App Store Connect > App Analytics > Campaigns > "Generate a campaign link".
-  // Empty = add ct/mt only (Apple ignores ct without pt, but clicks are still tracked in GA).
-  const PROVIDER_TOKEN = '';
+  // (Onlabs Infotech provider ID. Empty = ct/mt only, which Apple ignores.)
+  const PROVIDER_TOKEN = '126810506';
   const APP_ID = 'id1565832172';
 
   const slug = (() => {
