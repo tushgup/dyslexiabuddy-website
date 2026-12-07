@@ -25,7 +25,7 @@
 <link href="/tokens.css?v=20261115" rel="stylesheet"/>
 <link href="/css/landing.css?v=20261115" rel="stylesheet"/>
 <link href="/css/home.css?v=20261204" rel="stylesheet"/>
-<link href="/css/educators.css?v=20261207" rel="stylesheet"/>
+<link href="/css/educators.css?v=20261207b" rel="stylesheet"/>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZY76RTTLKM"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -65,39 +65,50 @@
       <h2 id="workflow-title">From a printed page to listening</h2>
       <p>Here is what it looks like with a worksheet or PDF from your own class.</p>
     </header>
-    <ol class="ed-steps">
-      <li>
-        <div class="ed-stage">
+    <div class="ed-tour" data-tour>
+      <div class="ed-tour__nav">
+        <div class="ed-tour__steps" role="tablist" aria-orientation="vertical" aria-label="Steps">
+        <button type="button" role="tab" id="tour-tab-1" aria-controls="tour-panel-1" aria-selected="true">
+          <span class="ed-num" aria-hidden="true">1</span>
+          <span class="ed-tour__text"><span class="ed-tour__title">Bring in the page</span><span class="ed-tour__desc">Scan a printed worksheet with the camera, or open a PDF from Files. On iPad you can also drop a file straight in.</span></span>
+          <span class="ed-tour__bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" role="tab" id="tour-tab-2" aria-controls="tour-panel-2" aria-selected="false" tabindex="-1">
+          <span class="ed-num" aria-hidden="true">2</span>
+          <span class="ed-tour__text"><span class="ed-tour__title">Make it easier to read</span><span class="ed-tour__desc">Change the type size, letter and line spacing, font, or background color until the page feels comfortable.</span></span>
+          <span class="ed-tour__bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" role="tab" id="tour-tab-3" aria-controls="tour-panel-3" aria-selected="false" tabindex="-1">
+          <span class="ed-num" aria-hidden="true">3</span>
+          <span class="ed-tour__text"><span class="ed-tour__title">Listen and follow along</span><span class="ed-tour__desc">Press play to hear a natural voice read the page while each word is highlighted. The voices run on the device, so they work offline.</span></span>
+          <span class="ed-tour__bar" aria-hidden="true"></span>
+        </button>
+        <button type="button" role="tab" id="tour-tab-4" aria-controls="tour-panel-4" aria-selected="false" tabindex="-1">
+          <span class="ed-num" aria-hidden="true">4</span>
+          <span class="ed-tour__text"><span class="ed-tour__title">Tap a word you don’t know</span><span class="ed-tour__desc">Tap an unfamiliar word to see a simple definition, without leaving the page.</span></span>
+          <span class="ed-tour__bar" aria-hidden="true"></span>
+        </button>
+        </div>
+        <button type="button" class="ed-tour__pause" data-tour-pause hidden>Pause</button>
+      </div>
+      <div class="ed-tour__stage">
+        <div class="ed-tour__panel" role="tabpanel" id="tour-panel-1" aria-labelledby="tour-tab-1">
           <img class="ed-stage__device" src="/assets/images/devices/ipad-home.webp" alt="DyslexiaBuddy Home screen on iPad. On the left, under Bring in text, are Scan, Files, and Photo. On the right are recent documents." width="900" height="1173" loading="lazy" />
         </div>
-        <h3><span class="ed-num" aria-hidden="true">1</span>Bring in the page</h3>
-        <p>Scan a printed worksheet with the camera, or open a PDF from Files. On iPad you can also drop a file straight in.</p>
-      </li>
-      <li>
-        <div class="ed-stage">
+        <div class="ed-tour__panel" role="tabpanel" id="tour-panel-2" aria-labelledby="tour-tab-2">
           <img class="ed-stage__shot" src="/assets/images/stage/customize-theme.webp" alt="A passage in a dyslexia-friendly font with wide letter and line spacing on a yellow background. The current line is marked." width="539" height="788" loading="lazy" />
         </div>
-        <h3><span class="ed-num" aria-hidden="true">2</span>Make it easier to read</h3>
-        <p>Change the type size, letter and line spacing, font, or background color until the page feels comfortable.</p>
-      </li>
-      <li>
-        <div class="ed-stage">
+        <div class="ed-tour__panel" role="tabpanel" id="tour-panel-3" aria-labelledby="tour-tab-3">
           <video class="ed-stage__shot" controls preload="none" playsinline width="540" height="1174" poster="/assets/videos/tour/listen-poster.webp" aria-label="Screen recording: a story is read aloud while each word is highlighted, then the voice list opens" aria-describedby="listen-note">
             <source src="/assets/videos/tour/listen.mp4" type="video/mp4" />
           </video>
+          <p class="ed-tour__caption" id="listen-note">Screen recording, 24 seconds, no sound.</p>
         </div>
-        <h3><span class="ed-num" aria-hidden="true">3</span>Listen and follow along</h3>
-        <p>Press play to hear a natural voice read the page while each word is highlighted. The voices run on the device, so they work offline.</p>
-        <p class="ed-note" id="listen-note">Screen recording, 24 seconds, no sound.</p>
-      </li>
-      <li>
-        <div class="ed-stage">
+        <div class="ed-tour__panel" role="tabpanel" id="tour-panel-4" aria-labelledby="tour-tab-4">
           <img class="ed-stage__shot" src="/assets/images/stage/wordcard-sheet.webp" alt="Word Card for the word permission, split into the syllables per, mis, and sion, with a simple meaning and an example sentence." width="521" height="588" loading="lazy" />
         </div>
-        <h3><span class="ed-num" aria-hidden="true">4</span>Tap a word you don’t know</h3>
-        <p>Tap an unfamiliar word to see a simple definition, without leaving the page.</p>
-      </li>
-    </ol>
+      </div>
+    </div>
   </section>
 
   <section class="h-section h-shell ed-devices" aria-labelledby="devices-title">
@@ -157,7 +168,6 @@
         <a class="ed-link" href="https://dl.acm.org/doi/10.1145/3441852.3476530" target="_blank" rel="noopener noreferrer">Read it in the ACM Digital Library<span class="visually-hidden"> (opens in a new tab)</span></a>
       </article>
     </div>
-    <p class="ed-caveat">Both papers are about Augmenta11y, not DyslexiaBuddy as it is today. The app has changed a lot since then. The studies looked at design and usability, not reading outcomes, and they are not an endorsement of the current app.</p>
   </section>
 
   <section class="ed-close" aria-labelledby="close-title">
@@ -184,6 +194,73 @@
   </div>
 </footer>
 <script>
+  (() => {
+    const tour = document.querySelector('[data-tour]');
+    if (!tour) return;
+    const tabs = [...tour.querySelectorAll('[role="tab"]')];
+    const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
+    const pauseBtn = tour.querySelector('[data-tour-pause]');
+    const video = tour.querySelector('video');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let current = 0;
+    let stopped = reduce; // auto-advance stops for good once someone picks a step
+    let userPaused = false;
+    let hovering = false;
+    let inView = false;
+
+    tour.classList.add('is-ready');
+
+    const running = () => !stopped && !userPaused && !hovering && inView && !(video && !video.paused);
+    const sync = () => {
+      tour.classList.toggle('is-auto', !stopped);
+      tour.classList.toggle('is-running', running());
+      if (pauseBtn) {
+        pauseBtn.hidden = stopped;
+        pauseBtn.textContent = userPaused ? 'Play steps' : 'Pause steps';
+        pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      }
+    };
+    const show = (i, focus) => {
+      current = (i + tabs.length) % tabs.length;
+      tabs.forEach((t, n) => {
+        const on = n === current;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        panels[n].hidden = !on;
+      });
+      if (video && !panels[current].contains(video)) video.pause();
+      if (focus) tabs[current].focus();
+      sync();
+    };
+    const stop = () => { stopped = true; sync(); };
+
+    tabs.forEach((tab, n) => {
+      tab.addEventListener('click', () => { stop(); show(n); });
+      tab.addEventListener('keydown', (e) => {
+        const keys = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 };
+        if (e.key in keys) { e.preventDefault(); stop(); show(current + keys[e.key], true); }
+        else if (e.key === 'Home') { e.preventDefault(); stop(); show(0, true); }
+        else if (e.key === 'End') { e.preventDefault(); stop(); show(tabs.length - 1, true); }
+      });
+      tab.querySelector('.ed-tour__bar').addEventListener('animationend', () => {
+        if (!stopped && n === current) show(current + 1);
+      });
+    });
+    if (pauseBtn) pauseBtn.addEventListener('click', () => { userPaused = !userPaused; sync(); });
+    tour.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; sync(); } });
+    tour.addEventListener('pointerleave', () => { hovering = false; sync(); });
+    if (video) {
+      video.addEventListener('play', () => { stop(); });
+      video.addEventListener('pause', sync);
+    }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => { inView = entries[0].isIntersecting; sync(); }, { threshold: 0.4 }).observe(tour);
+    } else {
+      inView = true;
+    }
+    show(0);
+  })();
+
   document.querySelectorAll('[data-pilot-email]').forEach(function (link) {
     link.addEventListener('click', function () {
       if (typeof window.gtag === 'function') {
