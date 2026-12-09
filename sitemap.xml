@@ -11,7 +11,7 @@
   <!-- Blog Listing Page -->
   <url>
     <loc>https://dyslexiabuddy.com/blog</loc>
-    <lastmod>2026-12-02</lastmod>
+    <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -41,6 +41,13 @@
   </url>
   
   <!-- Blog Articles -->
+  <url>
+    <loc>https://dyslexiabuddy.com/blog/dyslexia-homework-help-routine</loc>
+    <lastmod>2026-12-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://dyslexiabuddy.com/blog/dyslexia-accommodations-school-checklist</loc>
     <lastmod>2026-12-02</lastmod>
