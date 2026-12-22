@@ -4,6 +4,7 @@
   display: grid;
   gap: var(--space-sm);
   justify-items: start;
+  margin-block-end: var(--space-xl);
   padding: var(--space-lg);
   border-radius: var(--radius-card);
   background: var(--color-paper-2);
