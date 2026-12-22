@@ -1,0 +1,38 @@
+/* /schools page. Loaded after landing.css and blog.css; reuses the .post article layout. */
+
+.post .sc-download {
+  display: grid;
+  gap: var(--space-sm);
+  justify-items: start;
+  padding: var(--space-lg);
+  border-radius: var(--radius-card);
+  background: var(--color-paper-2);
+}
+
+.post .sc-download p {
+  margin: 0;
+  color: var(--color-muted);
+  font-size: var(--text-base);
+}
+
+.post .sc-cert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  align-items: center;
+}
+
+.post .sc-cert img {
+  height: 2.75rem;
+  width: auto;
+}
+
+.post .sc-cert p {
+  flex: 1 1 20rem;
+  margin: 0;
+}
+
+.post tbody th {
+  color: var(--color-ink);
+  font-weight: 600;
+}
